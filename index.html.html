@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ของขวัญพิเศษ 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .gift {
+        position: relative;
+        width: 200px;
+        height: 150px;
+        cursor: pointer;
+    }
+
+    .box {
+        width: 100%;
+        height: 100%;
+        background: #ff4d6d;
+        border-radius: 10px;
+        position: absolute;
+        bottom: 0;
+    }
+
+    .lid {
+        width: 220px;
+        height: 50px;
+        background: #ff758f;
+        position: absolute;
+        top: -20px;
+        left: -10px;
+        border-radius: 10px;
+        transition: transform 1s ease;
+        transform-origin: bottom;
+    }
+
+    .ribbon {
+        position: absolute;
+        width: 20px;
+        height: 150px;
+        background: #fff;
+        left: 90px;
+        top: -20px;
+    }
+
+    .message {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        font-size: 28px;
+        color: #fff;
+        font-weight: bold;
+        text-align: center;
+        opacity: 0;
+        transition: all 1s ease;
+        text-shadow: 0 0 10px #ff69b4;
+    }
+
+    .open .lid {
+        transform: rotateX(160deg);
+    }
+
+    .open .message {
+        transform: translate(-50%, -120%) scale(1);
+        opacity: 1;
+    }
+
+    .heart {
+        position: absolute;
+        color: #ff3366;
+        font-size: 20px;
+        animation: float 3s infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-150px); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="gift" onclick="openGift()">
+    <div class="lid"></div>
+    <div class="box"></div>
+    <div class="ribbon"></div>
+    <div class="message">ครบรอบ 3 ปี นะอีฟ<br>รักนะ จุ๊บๆ<br>ไอ้อ้วนน🐽 💕</div>
+</div>
+
+<script>
+function openGift() {
+    document.querySelector('.gift').classList.add('open');
+
+    // สร้างหัวใจลอยขึ้น
+    for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = window.innerHeight + 'px';
+        heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 3000);
+    }
+}
+</script>
+
+</body>
+</html>
